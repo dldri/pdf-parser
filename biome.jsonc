@@ -4,9 +4,14 @@
   "linter": {
     "rules": {
       "suspicious": {
-        "noUnknownAtRules": "info"
+        "noUnknownAtRules": "info",
+        "noConsole": {
+          "level": "info",
+          "options": {
+            "allow": ["log"]
+          }
+        }
       }
     }
   }
 }
-
