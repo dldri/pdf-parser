@@ -27,6 +27,8 @@ export function PDFParserForm() {
         console.error('Error uploading file: ', error);
         setTextValue('Error uploading file: ');
       }
+    } else {
+      setTextValue('No file chosen');
     }
   };
 
