@@ -1,5 +1,6 @@
 'use client';
 import { type ChangeEvent, useState } from 'react';
+import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -22,6 +23,7 @@ export function PDFParserForm() {
           body: selectedFile,
         });
         const text = await response.text();
+        toast.success('File uploaded');
         setTextValue(text);
       } catch (error) {
         console.error('Error uploading file: ', error);
@@ -31,6 +33,18 @@ export function PDFParserForm() {
       setTextValue('No file chosen');
     }
   };
+
+  // const handleDoubleClick = () => {
+  //   const textarea = document.getElementById("resultText") as HTMLTextAreaElement
+  //   if (textarea) {
+  //     textarea.select();
+  //     navigator.clipboard.writeText(textarea.value)
+  //     .then(() => {
+  //         toast
+  //       }
+  //       )
+  //   }
+  // }
 
   return (
     <div className="m-4 grid w-1/2 grid-cols-3 gap-4">
