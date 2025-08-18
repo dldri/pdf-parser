@@ -34,17 +34,17 @@ export function PDFParserForm() {
     }
   };
 
-  // const handleDoubleClick = () => {
-  //   const textarea = document.getElementById("resultText") as HTMLTextAreaElement
-  //   if (textarea) {
-  //     textarea.select();
-  //     navigator.clipboard.writeText(textarea.value)
-  //     .then(() => {
-  //         toast
-  //       }
-  //       )
-  //   }
-  // }
+  const handleDoubleClick = () => {
+    const textarea = document.getElementById(
+      'resultText'
+    ) as HTMLTextAreaElement;
+    if (textarea) {
+      textarea.select();
+      navigator.clipboard.writeText(textarea.value).then(() => {
+        toast.info('Success! Contents copied to clipboard.');
+      });
+    }
+  };
 
   return (
     <div className="m-4 grid w-1/2 grid-cols-3 gap-4">
@@ -60,6 +60,7 @@ export function PDFParserForm() {
       <Textarea
         className="col-span-3 h-64"
         id="resultText"
+        onDoubleClick={handleDoubleClick}
         readOnly
         value={textValue}
       />
