@@ -26,3 +26,11 @@ function extractTag(data: string, regex?: RegExp): string {
   const match = data.match(regex);
   return match ? match.join('\n') : '';
 }
+
+export const config = {
+  api: {
+    bodyParser: {
+      sizeLimit: '200mb',
+    },
+  },
+};
