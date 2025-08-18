@@ -6,14 +6,27 @@ import { Textarea } from '@/components/ui/textarea';
 
 export function PDFParserForm() {
   const [textValue, setTextValue] = useState('');
-  const handleFile = async (event: ChangeEvent<HTMLInputElement>) => {
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+
+  const handleFile = (event: ChangeEvent<HTMLInputElement>) => {
     if (event.target.files && event.target.files.length > 0) {
-      const selectedFile: File = event.target.files[0];
-      const response = await fetch('/api/extract-text', {
-        method: 'POST',
-        body: selectedFile,
-      });
-      setTextValue(await response.text());
+      setSelectedFile(event.target.files[0]);
+    }
+  };
+
+  const handleUpload = async () => {
+    if (selectedFile) {
+      try {
+        const response = await fetch('/api/extract-text', {
+          method: 'POST',
+          body: selectedFile,
+        });
+        const text = await response.text();
+        setTextValue(text);
+      } catch (error) {
+        console.error('Error uploading file: ', error);
+        setTextValue('Error uploading file: ');
+      }
     }
   };
 
@@ -25,7 +38,7 @@ export function PDFParserForm() {
         onChange={handleFile}
         type="file"
       />
-      <Button id="btnUpload" onClick={() => setTextValue('test')} type="button">
+      <Button id="btnUpload" onClick={handleUpload} type="button">
         Upload
       </Button>
       <Textarea
