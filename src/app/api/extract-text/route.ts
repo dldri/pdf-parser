@@ -25,5 +25,4 @@ function extractTag(data: string, regex?: RegExp): string {
   }
   const match = data.match(regex);
   return match ? match.join('\n') : '';
-  // return data;
 }

@@ -1,0 +1,2 @@
+patchedDependencies:
+  pdf-parse: patches/pdf-parse.patch
